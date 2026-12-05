@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eceee8">
+<title>Bond pricer</title>
+<style>
+:root{--paper:#eceee8;--slip:#f8f8f4;--ink:#1f2428;--muted:#5d655f;--rule:#c3c8bd;--rule-soft:#d9ddd2;--pen:#27408f;--pen-dark:#1c2f6e;--good:#2e6a44;--bad:#a2341d;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+.shell{max-width:1060px;margin:0 auto;padding:28px 28px 48px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.top h1{font:700 26px/1.1 var(--serif);margin:0}
+.status{font-size:13px;color:var(--muted)}
+.status.ok{color:var(--good)}.status.down{color:var(--bad)}
+.intro{max-width:56ch;margin:18px 0 30px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:44px;align-items:start}
+h2{font:700 18px/1.2 var(--serif);margin:0 0 14px}
+form h2:not(:first-child){margin-top:30px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:13px;color:var(--muted)}
+input,select{width:100%;min-height:38px;padding:6px 2px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+select{padding-right:4px;cursor:pointer}
+input:focus,select:focus{outline:none;background:#e0e5f2;border-bottom-color:var(--pen)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--pen);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:0}
+.actions{display:flex;gap:18px;align-items:center;margin-top:30px}
+.primary{border:0;border-radius:3px;padding:11px 22px;background:var(--pen);color:#fff;font:600 15px var(--sans);cursor:pointer}
+.primary:hover{background:var(--pen-dark)}.primary:disabled{opacity:.6;cursor:wait}
+.secondary{border:0;background:none;padding:4px 0;color:var(--pen);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fineprint{font-size:13px;color:var(--muted);margin:20px 0 0;max-width:52ch}
+.slip{background:var(--slip);border:1px solid var(--rule);padding:24px 26px 20px;position:relative}
+.slip::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--pen)}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.slip-head h2{margin:0}
+.caption{font-size:13px;color:var(--muted);margin:2px 0 0;min-height:1.55em}
+.big{margin:18px 0 4px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.big .name{font-size:13px;color:var(--muted)}
+.big .value{font:700 clamp(34px,5vw,46px)/1.1 var(--serif);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big .unit{font-size:13px;color:var(--muted)}
+.slip h3{font:700 15px var(--serif);margin:22px 0 4px}
+dl{margin:0}
+.row{display:flex;align-items:baseline;gap:8px;padding:6px 0}
+.row dt{color:var(--muted);white-space:nowrap}
+.row .lead{flex:1;border-bottom:1px dotted #9aa095;transform:translateY(-4px);min-width:12px}
+.row dd{margin:0;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.row dd.nil{color:#9aa095;font-weight:400}
+.error{margin:20px 0 0;padding:10px 14px;border-left:4px solid var(--bad);background:#f1e0da;color:#6e2312;font-size:14px;white-space:pre-wrap}
+.hidden{display:none!important}
+.foot{margin-top:44px;padding-top:12px;border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
+@media(max-width:820px){.layout{grid-template-columns:1fr;gap:34px}}
+@media(max-width:520px){.shell{padding:20px 16px 36px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.top{flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:no-preference){input,select{transition:background .15s}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="top"><h1>Bond pricer</h1><span class="status" id="healthText">Checking engine…</span></header>
+  <p class="intro">Price a fixed-rate bond from a yield, or work backwards from a clean price to the yield. Calculations run in exact decimal arithmetic.</p>
+  <div class="layout">
+    <div>
+      <form id="pricingForm">
+        <h2>The bond</h2>
+        <div class="fields">
+          <div class="field"><label for="coupon">Annual coupon rate</label><input id="coupon" name="coupon_rate" type="number" min="0" step="0.000001" value="0.0725" required></div>
+          <div class="field"><label for="frequency">Coupon frequency</label><select id="frequency" name="frequency"><option value="1">Annual</option><option value="2" selected>Semi-annual</option><option value="4">Quarterly</option><option value="12">Monthly</option></select></div>
+          <div class="field"><label for="issue">Issue date</label><input id="issue" name="issue_date" type="date" value="2024-03-15" required></div>
+          <div class="field"><label for="maturity">Maturity date</label><input id="maturity" name="maturity_date" type="date" value="2034-03-15" required></div>
+          <div class="field"><label for="dayCount">Day-count convention</label><select id="dayCount" name="day_count"><option>30/360</option><option>30E/360</option><option>ACT/360</option><option>ACT/365F</option><option>ACT/ACT ISDA</option><option>ACT/ACT ICMA</option></select></div>
+          <div class="field"><label for="settle">Settlement date</label><input id="settle" name="settle" type="date" required></div>
+        </div>
+        <h2>What you know</h2>
+        <div class="fields">
+          <div class="field"><label for="mode">Solve for</label><select id="mode" name="mode"><option value="ytm">Price, given a yield</option><option value="clean_price">Yield, given a clean price</option></select></div>
+          <div class="field"><label id="valueLabel" for="value">Yield to maturity</label><input id="value" name="value" type="number" step="any" value="0.0700" required></div>
+          <div class="field full"><p class="hint" id="valueHint">Enter yield as a decimal: 0.07 means 7%.</p></div>
+        </div>
+        <div class="actions"><button class="primary" id="submitBtn" type="submit">Calculate</button><button class="secondary" id="resetBtn" type="reset">Reset</button></div>
+        <p class="fineprint">Prices and risk figures are per 100 of face value. This runs on the terms you enter and does not use live market data.</p>
+      </form>
+      <div id="errorBox" class="error hidden" role="alert"></div>
+    </div>
+    <section class="slip" aria-live="polite">
+      <div class="slip-head"><h2>Result</h2></div>
+      <p class="caption" id="resultCaption">Fill in the bond and press Calculate.</p>
+      <div class="big"><div class="name">Clean price</div><div class="value" id="bigValue">—</div><div class="unit">per 100 of face value</div></div>
+      <dl id="kpis"></dl>
+      <h3>Risk</h3><dl id="riskDetails"></dl>
+      <h3>Also</h3><dl id="priceDetails"></dl>
+    </section>
+  </div>
+  <footer class="foot">For engineering evaluation. Not investment advice.</footer>
+</main>
+<script>
+const form=document.getElementById('pricingForm'),mode=document.getElementById('mode'),valueLabel=document.getElementById('valueLabel'),valueHint=document.getElementById('valueHint'),valueInput=document.getElementById('value'),errorBox=document.getElementById('errorBox'),submitBtn=document.getElementById('submitBtn');
+const fmt=(v,dp=6)=>{const n=Number(v);return Number.isFinite(n)?n.toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp}):String(v)};
+function updateMode(){const priceMode=mode.value==='clean_price';valueLabel.textContent=priceMode?'Clean price (per 100)':'Yield to maturity';valueHint.textContent=priceMode?'Enter a clean price, for example 101.390000.':'Enter yield as a decimal: 0.07 means 7%.';valueInput.value=priceMode?'101.390000':'0.0700';valueInput.min=priceMode?'0':'';valueInput.step=priceMode?'any':'any';}
+mode.addEventListener('change',updateMode);
+function detail(name,value){const nil=value==null;return `<div class="row"><dt>${name}</dt><span class="lead"></span><dd${nil?' class="nil"':''}>${nil?'—':value}</dd></div>`}
+function blank(){document.getElementById('bigValue').textContent='—';document.getElementById('resultCaption').textContent='Fill in the bond and press Calculate.';
+document.getElementById('kpis').innerHTML=['Yield to maturity','Dirty price','Accrued interest'].map(n=>detail(n,null)).join('');
+document.getElementById('riskDetails').innerHTML=['Macaulay duration','Modified duration','Convexity','DV01'].map(n=>detail(n,null)).join('');
+document.getElementById('priceDetails').innerHTML=['Market value','Coupon rate','Frequency','Maturity'].map(n=>detail(n,null)).join('')}
+blank();
+async function checkHealth(){try{const r=await fetch('/health');if(!r.ok)throw new Error();const h=document.getElementById('healthText');h.textContent='Engine online';h.classList.add('ok')}catch{const h=document.getElementById('healthText');h.textContent='Engine not responding';h.classList.add('down')}}
+form.addEventListener('submit',async e=>{e.preventDefault();errorBox.classList.add('hidden');submitBtn.disabled=true;submitBtn.textContent='Calculating…';const d=Object.fromEntries(new FormData(form));const bond={coupon_rate:d.coupon_rate,frequency:Number(d.frequency),issue_date:d.issue_date,maturity_date:d.maturity_date,day_count:d.day_count};const body={bond,settle:d.settle};body[d.mode]=d.value;
+try{const response=await fetch('/api/price',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await response.json();if(!response.ok||j.error)throw new Error(j.error||`Request failed (${response.status})`);
+document.getElementById('resultCaption').textContent=`Settling ${d.settle}, ${d.day_count}, ${d.frequency} coupon${d.frequency==1?'':'s'} a year`;
+document.getElementById('bigValue').textContent=fmt(j.clean_price);document.getElementById('kpis').innerHTML=detail('Yield to maturity',`${fmt(Number(j.ytm)*100,4)}%`)+detail('Dirty price',fmt(j.dirty_price))+detail('Accrued interest',fmt(j.accrued_interest));
+document.getElementById('riskDetails').innerHTML=detail('Macaulay duration',fmt(j.macaulay_duration,6)+' years')+detail('Modified duration',fmt(j.modified_duration,6))+detail('Convexity',fmt(j.convexity,6))+detail('DV01',fmt(j.dv01,6));
+document.getElementById('priceDetails').innerHTML=detail('Market value',fmt(j.market_value,2))+detail('Coupon rate',`${fmt(Number(d.coupon_rate)*100,4)}%`)+detail('Frequency',d.frequency)+detail('Maturity',d.maturity_date);
+}catch(err){errorBox.textContent=`Couldn't calculate: ${err.message}`;errorBox.classList.remove('hidden')}finally{submitBtn.disabled=false;submitBtn.textContent='Calculate'}});
+form.addEventListener('reset',()=>{setTimeout(()=>{updateMode();errorBox.classList.add('hidden');blank()},0)});
+// Use the visitor's local date as the default settlement date.
+const now=new Date();const localDate=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById('settle').value=localDate;checkHealth();
+</script>
+</body>
+</html>

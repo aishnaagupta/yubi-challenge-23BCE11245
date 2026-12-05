@@ -1,0 +1,90 @@
+[
+  {
+    "ytm": "0.0790000000",
+    "clean_price": "101.538790",
+    "dirty_price": "105.480456",
+    "accrued_interest": "3.941667",
+    "macaulay_duration": "4.383960",
+    "modified_duration": "4.217374",
+    "convexity": "22.796626",
+    "dv01": "0.044485",
+    "market_value": "105.48",
+    "isin": "IN-CORP-A"
+  },
+  {
+    "ytm": "0.0835553511",
+    "clean_price": "101.250000",
+    "dirty_price": "102.162329",
+    "accrued_interest": "0.912329",
+    "macaulay_duration": "1.961904",
+    "modified_duration": "1.921761",
+    "convexity": "4.387692",
+    "dv01": "0.019633",
+    "market_value": "102.16",
+    "isin": "IN-CORP-B"
+  },
+  {
+    "ytm": "0.0410000000",
+    "clean_price": "101.029555",
+    "dirty_price": "102.346131",
+    "accrued_interest": "1.316576",
+    "macaulay_duration": "6.920522",
+    "modified_duration": "6.781501",
+    "convexity": "54.650272",
+    "dv01": "0.069406",
+    "market_value": "102.35",
+    "isin": "US-TSY-10Y"
+  },
+  {
+    "ytm": "0.0345000000",
+    "clean_price": "97.326855",
+    "dirty_price": "98.126855",
+    "accrued_interest": "0.800000",
+    "macaulay_duration": "6.140750",
+    "modified_duration": "5.935960",
+    "convexity": "43.086047",
+    "dv01": "0.058248",
+    "market_value": "98.13",
+    "isin": "EU-BOND-C"
+  },
+  {
+    "ytm": "0.0650000000",
+    "clean_price": "91.122093",
+    "dirty_price": "91.122093",
+    "accrued_interest": "0.000000",
+    "macaulay_duration": "1.453425",
+    "modified_duration": "1.407675",
+    "convexity": "2.663232",
+    "dv01": "0.012827",
+    "market_value": "91.12",
+    "isin": "ZERO-3Y"
+  },
+  {
+    "ytm": "0.0750000000",
+    "clean_price": "99.993225",
+    "dirty_price": "101.180725",
+    "accrued_interest": "1.187500",
+    "macaulay_duration": "3.690781",
+    "modified_duration": "3.557380",
+    "convexity": "15.603031",
+    "dv01": "0.035994",
+    "market_value": "101.18",
+    "isin": "STUB-FIRST"
+  },
+  {
+    "ytm": "0.0651811056",
+    "clean_price": "98.500000",
+    "dirty_price": "100.110959",
+    "accrued_interest": "1.610959",
+    "macaulay_duration": "2.937296",
+    "modified_duration": "2.844590",
+    "convexity": "9.995459",
+    "dv01": "0.028477",
+    "market_value": "100.11",
+    "isin": "LEAP-MAT"
+  },
+  {
+    "error": "ValueError: frequency must be one of (1, 2, 4, 12)",
+    "isin": "BAD-INPUT"
+  }
+]

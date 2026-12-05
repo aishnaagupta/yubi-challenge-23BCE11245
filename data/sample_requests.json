@@ -1,0 +1,10 @@
+[
+ {"bond":{"isin":"IN-CORP-A","coupon_rate":"0.0825","frequency":2,"issue_date":"2022-06-15","maturity_date":"2032-06-15","day_count":"30/360"},"settle":"2026-12-07","ytm":"0.0790"},
+ {"bond":{"isin":"IN-CORP-B","coupon_rate":"0.0900","frequency":4,"issue_date":"2024-01-31","maturity_date":"2029-01-31","day_count":"ACT/365F","bdc":"MODIFIED_FOLLOWING","eom":true},"settle":"2026-12-07","clean_price":"101.25"},
+ {"bond":{"isin":"US-TSY-10Y","coupon_rate":"0.0425","frequency":2,"issue_date":"2025-02-15","maturity_date":"2035-02-15","day_count":"ACT/ACT ICMA"},"settle":"2026-12-07","ytm":"0.0410"},
+ {"bond":{"isin":"EU-BOND-C","coupon_rate":"0.0300","frequency":1,"issue_date":"2023-09-01","maturity_date":"2033-09-01","day_count":"30E/360"},"settle":"2026-12-07","ytm":"0.0345"},
+ {"bond":{"isin":"ZERO-3Y","coupon_rate":"0","frequency":2,"issue_date":"2025-05-20","maturity_date":"2028-05-20","day_count":"ACT/365F"},"settle":"2026-12-07","ytm":"0.0650"},
+ {"bond":{"isin":"STUB-FIRST","coupon_rate":"0.0750","frequency":2,"issue_date":"2026-10-10","maturity_date":"2031-03-15","day_count":"30/360"},"settle":"2026-12-07","ytm":"0.0750"},
+ {"bond":{"isin":"LEAP-MAT","coupon_rate":"0.0600","frequency":2,"issue_date":"2020-02-29","maturity_date":"2030-02-28","day_count":"ACT/ACT ISDA","eom":true},"settle":"2026-12-07","clean_price":"98.50"},
+ {"bond":{"isin":"BAD-INPUT","coupon_rate":"0.05","frequency":3,"issue_date":"2024-01-01","maturity_date":"2030-01-01"},"settle":"2026-12-07","ytm":"0.05"}
+]

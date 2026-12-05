@@ -1,8 +1,11 @@
 # Problem 1 - High-Precision Bond Pricing Engine
 
 **Candidate Name:** Aishnaa Gupta
+
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE11245
+
 **GitHub Repository Link:** https://github.com/aishnaagupta/yubi-challenge-23BCE11245.git
+
 **Target Commit Hash:** 76cb6f2fc65d1bd07662ae6cdab809c11a8bd143
 
 ## 1. Problem Definition
